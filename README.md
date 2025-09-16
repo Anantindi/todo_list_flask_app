@@ -24,3 +24,15 @@ This project showcases Python web development fundamentals and demonstrates how 
 ---
 
 ## 📂 Project Structure
+📦 flask-todo-list
+├── app.py # Main Flask app
+├── create_db.py # Script to initialize database
+├── todo.db # SQLite database (auto-created)
+├── static/
+│ └── style.css # Stylesheet
+└── templates/
+ ├── base.html # Base layout
+ ├── index.html # Home page (list + add task)
+ ├── update.html # Update task page
+ └── delete.html # Delete confirmation
+
