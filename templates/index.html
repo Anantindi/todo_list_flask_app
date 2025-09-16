@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Your Todos{% endblock %}
+{% block content %}
+  <h1 class="mb-3">Your Todos</h1>
+  <form action="{{ url_for('clear_completed') }}" method="post" class="mb-2 d-inline">
+    <button class="btn btn-danger btn-sm" type="submit">Clear Completed</button>
+  </form>
+  {% if todos|length == 0 %}
+    <p class="text-muted fst-italic">No todos yet. <a href="{{ url_for('add') }}">Add your first todo</a>.</p>
+  {% else %}
+    <ul class="list-group mb-4">
+      {% for todo in todos %}
+        <li class="list-group-item d-flex align-items-center justify-content-between {% if todo.done %}list-group-item-secondary text-decoration-line-through{% endif %}">
+          <div class="d-flex align-items-center">
+            <form action="{{ url_for('toggle', todo_id=todo.id) }}" method="post" class="me-3 d-inline">
+              <button class="btn btn-outline-success btn-sm" type="submit" title="Toggle Done">
+                {% if todo.done %}✓{% else %}○{% endif %}
+              </button>
+            </form>
+            <div>
+              <div class="fw-bold">{{ todo.title }}</div>
+              {% if todo.description %}
+                <div class="text-muted small">{{ todo.description }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div>
+            <a class="btn btn-info btn-sm me-2" href="{{ url_for('edit', todo_id=todo.id) }}" title="Edit">Edit</a>
+            <form action="{{ url_for('delete', todo_id=todo.id) }}" method="post" style="display:inline">
+              <button class="btn btn-danger btn-sm" type="submit" title="Delete">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

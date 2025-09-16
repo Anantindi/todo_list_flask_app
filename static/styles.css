@@ -1,0 +1,153 @@
+/* -- Color Palette & Utility -- */
+:root {
+  --primary-bg: #171e33;
+  --card-bg: #222a41;
+  --accent: #7f9cf5;
+  --highlight: #e6eef8;
+  --danger: #ff5a5f;
+  --success: #38b99b;
+  --link: #5fa3ff;
+  --shadow: 0 4px 14px rgba(23,30,51,0.10);
+}
+
+body {
+  background: linear-gradient(180deg,#171e33 0%,#222a41 100%);
+  color: var(--highlight);
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* -- Navbar -- */
+.navbar {
+  box-shadow: var(--shadow);
+  border-radius: 0 0 24px 24px;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--accent) !important;
+}
+
+.nav-link {
+  color: var(--highlight) !important;
+  font-weight: 500;
+  margin-left: 0.75rem;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* -- Card & List Styling -- */
+.card {
+  background: var(--card-bg) !important;
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  border: none;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(127,156,245,0.10);
+}
+
+.list-group-item {
+  background: #bbffdf; /* Deep blue */
+  color: #e6eef8 !important;
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+
+.list-group-item-secondary {
+  background: #222c3a !important;
+  opacity: 0.7;
+}
+
+/* -- Todo interactivity -- */
+.text-decoration-line-through {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.btn-outline-success,
+.btn-info,
+.btn-danger {
+  transition: box-shadow 0.2s, transform 0.12s;
+}
+
+.btn:hover,
+.btn:focus {
+  box-shadow: 0 2px 10px rgba(127,156,245,0.15);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.btn-primary {
+  background: var(--accent) !important;
+  border: none;
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: var(--danger) !important;
+  color: #fff !important;
+}
+
+/* -- Flash Messages -- */
+.alert {
+  border-radius: 10px;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  opacity: 0.95;
+  animation: fadeIn 0.6s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px);}
+  to   { opacity: 1; transform: translateY(0);}
+}
+
+/* -- Forms -- */
+.form-control, textarea {
+  background: #252d46;
+  color: var(--highlight);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* -- Footer -- */
+footer {
+  background: transparent;
+  color: #93a3be !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+/* -- Utility -- */
+.fst-italic {
+  font-style: italic;
+}
+.fw-bold {
+  font-weight: bold;
+}
+
+/* -- Custom Scrollbar for better UX -- */
+::-webkit-scrollbar {
+  width: 10px;
+  background: #222a41;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 8px;
+}
+

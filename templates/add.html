@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Add Todo{% endblock %}
+{% block content %}
+  <h1>Add Todo</h1>
+  <form action="" method="post" class="card p-4 col-md-6 mx-auto mt-4 shadow">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" name="title" class="form-control" placeholder="Short title">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" rows="3" class="form-control" placeholder="More details (optional)"></textarea>
+    </div>
+    <div>
+      <button class="btn btn-primary" type="submit">Add</button>
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
